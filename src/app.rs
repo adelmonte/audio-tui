@@ -1481,7 +1481,7 @@ impl App {
                 let Some(dev) = self.graph.connected_devices(&n).first().map(|d| (d.name.clone(), self.title(d))) else {
                     return self.toasts.push(Level::Info, "Not connected to a device right now");
                 };
-                let app = if n.app_name.is_empty() { n.app_binary.clone() } else { n.app_name.clone() };
+                let app = if n.app_name.is_empty() { n.app_binary.clone() } else { clean_app_name(&n.app_name).to_string() };
                 if app.is_empty() {
                     return self.toasts.push(Level::Warn, "This stream doesn't say which app it is");
                 }
@@ -1491,14 +1491,14 @@ impl App {
             }
             Remember => {
                 let Some(n) = self.selected_node().cloned() else { return };
-                let app = if n.app_name.is_empty() { n.app_binary.clone() } else { n.app_name.clone() };
+                let app = if n.app_name.is_empty() { n.app_binary.clone() } else { clean_app_name(&n.app_name).to_string() };
                 if app.is_empty() {
                     return self.toasts.push(Level::Warn, "This stream doesn't say which app it is");
                 }
                 let was = self.always_remembered(&n);
                 let mut list: Vec<String> = self.cfg.privacy.allowlist.clone();
                 if was {
-                    list.retain(|a| a.trim() != n.app_name && a.trim() != n.app_binary);
+                    list.retain(|a| a.trim() != n.app_name && a.trim() != clean_app_name(&n.app_name) && a.trim() != n.app_binary);
                 } else {
                     list.push(app.clone());
                 }
@@ -1844,7 +1844,7 @@ impl App {
     }
 
     pub fn always_remembered(&self, n: &Node) -> bool {
-        self.cfg.privacy.is_listed(&[n.app_name.as_str(), n.app_binary.as_str()])
+        self.cfg.privacy.is_listed(&[n.app_name.as_str(), clean_app_name(&n.app_name), n.app_binary.as_str()])
     }
 
     /// Privacy switches take effect at once: live via WirePlumber's settings
