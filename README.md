@@ -2,6 +2,8 @@
 
 A terminal mixer and control panel for PipeWire, written in Rust with [ratatui](https://ratatui.rs). It covers what pavucontrol does, plus device renaming, virtual devices, sample rate and WirePlumber's per-app memory.
 
+![audio-tui's Playback tab: two streams with volume sliders and level meters, and a details panel](demo.png)
+
 - Volume and mute for apps, outputs and inputs, with live level meters
 - Move apps between devices, set defaults, choose ports, per-channel volume
 - Card profiles, including Bluetooth codecs (LDAC, AAC, SBC, ...)
