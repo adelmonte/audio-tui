@@ -222,27 +222,19 @@ fn meter(f: &mut Frame, r: Rect, t: &Theme, levels: &[f32], holds: &[(f32, u64)]
     let rr = levels.get(1).copied().unwrap_or(l);
     let hl = holds.first().map(|h| h.0).unwrap_or(0.0);
     let hr = holds.get(1).map(|h| h.0).unwrap_or(hl);
-    let track = if t.mono { Color::Reset } else { t.selection };
     let mut spans = Vec::with_capacity(w);
     for i in 0..w {
         let frac = (i as f32 + 0.5) / w as f32;
         let hold_cell = |h: f32| h > 0.02 && ((h * w as f32) as usize).min(w - 1) == i;
         let on_l = l >= frac || hold_cell(hl);
         let on_r = rr >= frac || hold_cell(hr);
-        let c = level_color(t, frac);
-        if t.mono {
-            let ch = match (on_l, on_r) {
-                (true, true) => "█",
-                (true, false) => "▀",
-                (false, true) => "▄",
-                _ => " ",
-            };
-            spans.push(Span::raw(ch));
-        } else {
-            let fg = if on_l { c } else { track };
-            let bg = if on_r { c } else { track };
-            spans.push(Span::styled("▀", Style::default().fg(fg).bg(bg)));
-        }
+        let ch = match (on_l, on_r) {
+            (true, true) => "█",
+            (true, false) => "▀",
+            (false, true) => "▄",
+            _ => " ",
+        };
+        spans.push(if t.mono { Span::raw(ch) } else { Span::styled(ch, Style::default().fg(level_color(t, frac))) });
     }
     f.render_widget(Line::from(spans), r);
 }
