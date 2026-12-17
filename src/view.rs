@@ -222,7 +222,7 @@ fn meter(f: &mut Frame, r: Rect, t: &Theme, levels: &[f32], holds: &[(f32, u64)]
     let rr = levels.get(1).copied().unwrap_or(l);
     let hl = holds.first().map(|h| h.0).unwrap_or(0.0);
     let hr = holds.get(1).map(|h| h.0).unwrap_or(hl);
-    let track = if t.mono { Color::Reset } else { Color::Rgb(0x31, 0x32, 0x44) };
+    let track = if t.mono { Color::Reset } else { t.selection };
     let mut spans = Vec::with_capacity(w);
     for i in 0..w {
         let frac = (i as f32 + 0.5) / w as f32;

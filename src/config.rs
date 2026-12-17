@@ -102,7 +102,7 @@ max_quantum = 0
 
 [theme]
 # preset = "dark"        # "dark" or "mono". The NO_COLOR env var also forces mono.
-# accent = "#cba6f7"
+# accent = "magenta"
 
 [keys]
 # Rebind any action: action_name = ["key", ...]. [] unbinds. Press ? for names.
