@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('pipewire' 'wireplumber' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'clang')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bed95e1d70b5b57831564ca87796d8709387fb12828973ba66d9187a0ad1b161')
+sha256sums=('590e181bb69f10b7ec46fbf9fdb58ddfc7190b942ad6bcaecf9c8c3fd7a83233')
 options=('!lto')
 
 prepare() {
